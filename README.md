@@ -55,12 +55,22 @@ I learned all of it the slow way. This is the course I wish someone had handed m
 | **Where to start** | Docs, random videos, X threads | Module 1, 20 minutes, you're running |
 | **What order** | Whatever you stumble on | 15 modules, each one building on the last |
 | **Practice** | Hope you remember it | Hands-on challenges at four levels in every module, with worked solutions |
-| **Staying current** | Tutorials that broke two releases ago | Updated when Claude Code changes - last update October 2026 |
+| **Staying current** | Tutorials that broke two releases ago | Updated when Claude Code changes - last update November 2026 |
 | **Cost** | Your evenings and your tokens | Free, no signup, plain Markdown right here on GitHub |
 
 You don't need to be early to the whole AI wave. You just can't afford to be late to this one. **[Start Module 1 now →](module-01-welcome-to-claude-code.md)**
 
+> ⭐ **If this course saves you time, star the repo.** It's the only thing I ask for. Stars are how other people find a free, up-to-date course instead of a paid one, and they're my signal that it's worth spending my evenings keeping it current every time Claude Code changes.
+
 ## What's new
+
+**November 2026**
+
+- **`/goal`** (Module 6) - give Claude a finish line and it keeps working until a checker confirms it's met. Plus how to write a finish line it can actually check.
+- **Parallel or in order?** (Module 6) and **write the check first** (Module 8) - the two habits behind agents you don't have to watch.
+- **Idle compaction, `/tasks`, draft recovery** (Module 10) - what changed in day-to-day session management.
+- **Skills from MCP servers** (Module 11), **hooks that fail closed** with `onFailure: "block"` (Module 12), and **artifacts with live data and downloads** (Module 15).
+- **Two new Advanced Modules:** 29 - Loops, Graphs and Gates, and 30 - Mods.
 
 **Late September 2026**
 
@@ -208,7 +218,7 @@ The free course teaches you the skills. If you want to go further, I've made two
 
 **[Get both as a bundle](https://payhip.com/b/S8nU1)** ($59.99) - saves you $10, and it's what most people pick. Instant download, updates included. Or buy one on its own:
 
-**[Advanced Modules](https://payhip.com/b/8E107)** ($29.99) - 13 modules, 39+ hours. Production deployment at scale, multi-agent systems, custom MCP servers, enterprise SSO/RBAC, performance, custom agents, sandboxing and plugins, professional workflows, a three-part deep dive into how Claude Code works internally, what's new in 2026, and using Claude alongside other models.
+**[Advanced Modules](https://payhip.com/b/8E107)** ($29.99) - 15 modules, 45+ hours. Production deployment at scale, multi-agent systems, custom MCP servers, enterprise SSO/RBAC, performance, custom agents, sandboxing and plugins, professional workflows, a three-part deep dive into how Claude Code works internally, what's new in 2026, and using Claude alongside other models.
 
 **[Real Projects Pack](https://payhip.com/b/dFXWO)** ($39.99) - 14 guided builds you can ship, each with CLAUDE.md templates, rules files, and copy-paste prompts. From an AI todo app and a code-review tool up to a full-stack SaaS boilerplate, an AI agent coordinator, and a multi-agent background pipeline.
 
@@ -260,6 +270,8 @@ A few things I've built with it:
 
 ## Star history
 
+Every star helps someone else find this. If it helped you, [add yours](https://github.com/koki7o/claude-code-for-beginners/stargazers) - it takes one click.
+
 <div align="center">
 
 <picture>
@@ -283,6 +295,6 @@ If the course helped you, give it a ⭐ - it's how other people find it.
 
 [![Buy Me A Coffee](https://img.buymeacoffee.com/button-api/?text=Buy%20me%20a%20coffee&emoji=☕&slug=koki7o&button_colour=FFDD00&font_colour=000000&font_family=Cookie&outline_colour=000000&coffee_colour=ffffff)](https://buymeacoffee.com/koki7o)
 
-<sub>Last updated: October 2026</sub>
+<sub>Last updated: November 2026</sub>
 
 </div>

@@ -408,6 +408,24 @@ Watch the test suite. Every time a test fails:
 
 This is how TDD becomes second nature - the tests drive the code, and you spend your attention defining the behavior you want instead of typing the implementation.
 
+### Why "Write the Check First" Matters Even More With AI
+
+TDD isn't only a testing style anymore. When an agent does the work, the test is the thing that tells it - and you - whether the work is actually done.
+
+Three rules I follow:
+
+- **The check comes before the work.** If you write the check after seeing the code, you'll write a check the code already passes.
+- **A program should be able to run it.** "Tests pass" or "the build exits 0" can be checked by a machine. "Looks good" can't.
+- **No error isn't the same as correct.** A script that runs without crashing can still return the wrong numbers. Check the output, not just the exit code.
+
+Pair this with `/goal` from Module 6 and you get a loop that runs until your check passes:
+
+```text
+/goal npm test exits 0, including the new tests for email validation, and no existing test was changed, or stop after 10 turns
+```
+
+> The paid Advanced Module 29 builds on this: checks that run every time on their own, retry caps, and gates that decide what still needs your approval. It's in the [Complete Bundle](https://payhip.com/b/S8nU1).
+
 ---
 
 ## Lesson 6: Debugging Common Scenarios

@@ -2,7 +2,7 @@
   <g font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
     <rect x="12" y="28" width="376" height="430" rx="18" fill="#231c17" fill-opacity="1" stroke="#3b3029" stroke-opacity="1" stroke-width="1"/>
     <text x="40" y="86" font-size="24" font-weight="800" fill="#ffffff" text-anchor="start">Advanced Modules</text>
-    <text x="40" y="114" font-size="15" font-weight="400" fill="#9d928a" text-anchor="start">13 enterprise-grade modules</text>
+    <text x="40" y="114" font-size="15" font-weight="400" fill="#9d928a" text-anchor="start">15 enterprise-grade modules</text>
     <text x="40" y="172" font-size="46" font-weight="800" letter-spacing="-1" fill="#ffffff">$29<tspan font-size="22" fill="#9d928a">.99</tspan></text>
     <circle cx="50" cy="217" r="10" fill="#d97757" fill-opacity="0.16"/>
     <path d="M45 217 l3.5 3.5 l6 -7" fill="none" stroke="#d97757" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>

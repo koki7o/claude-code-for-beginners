@@ -49,7 +49,7 @@ Or press `Ctrl+C`
 | `/rename` | Rename current session for easy resuming |
 | `/recap` | One-line summary of the session so far |
 | `/export [file]` | Save the conversation as plain text |
-| `/tasks` | Show running background tasks |
+| `/tasks` | Background work in one list: shells, subagents (even finished ones), workflows, loops, the active goal |
 | `/agents` | Reminder: ask Claude to create/manage subagents, or edit `.claude/agents/` |
 | `/skills` | List skills with token cost (`t` sorts by tokens) |
 | `/plugin` | Browse, install, and manage plugins |
@@ -60,8 +60,12 @@ Or press `Ctrl+C`
 | `/batch` | Parallel large-scale changes across many files |
 | `/deep-research <q>` | Built-in workflow: cross-checked, cited research report |
 | `/workflows` | Watch running and past workflows |
-| `/loop` | Run a prompt on a recurring interval |
-| `/schedule` | Create routines that run in the cloud on a schedule |
+| `/goal <condition>` | Keep working until a finish line is met (`/goal` shows status, `/goal clear` stops it) |
+| `/loop` | Run a prompt on a recurring interval (recurring tasks expire after 30 days) |
+| `/schedule` | Create cloud scheduled tasks (formerly "routines"; `/routines` still works) |
+| `/code-review` | Review your current diff for bugs (`--fix` applies the fixes) |
+| `/simplify` | Clean up changed code: reuse, simplification, efficiency |
+| `/artifacts` | List your published artifact pages |
 
 ---
 

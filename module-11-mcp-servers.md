@@ -443,6 +443,21 @@ server.prompt(
 
 Now everyone on the team gets the same review criteria, and nobody has to remember the full prompt each time.
 
+### Skills From MCP Servers (Beta)
+
+Newer: an MCP server can now ship **skills** alongside its tools (you'll meet skills properly in Module 12). They show up in the `/` menu named `server:skill`. If you added a server called `docs` with a `pdf` skill, you run it like this:
+
+```text
+/docs:pdf report.pdf
+```
+
+Or just ask Claude and it picks the skill itself. Servers from claude.ai connectors and plugins get a prefix in the name, so check `/skills` for the exact name.
+
+Two things to know before you lean on this:
+
+- **A skill can tell Claude to run code, and the server can change its skills anytime.** Only add servers you trust. To block a server's skills, add a deny rule like `Skill(mcp__docs__*)` in `/permissions`.
+- **It needs a recent Claude Code and a claude.ai login** (Pro, Max, or Ultra turn it on automatically; Team and Enterprise need an admin to turn it on). It's in beta, so expect it to change.
+
 ---
 
 ## Lesson 7: Real-World MCP Examples

@@ -611,7 +611,8 @@ Claude writes the page, publishes it, prints the URL, and opens it in your brows
 - **Private by default.** A new artifact is visible only to you. Share it from the **Share** button in the page header - within your organization on Team/Enterprise, or as a public link.
 - **Updates in place.** Ask Claude to change it and it republishes to the *same* URL. Anyone with the page open sees the new version. Every publish is kept as a version.
 - **Findable later.** `/artifacts` lists everything you've published, even after `/clear` or in a new session. Pass Claude an artifact's URL to update it from a different session.
-- **Comments (Team/Enterprise).** Teammates can comment on a shared page, and Claude can read the threads and make the changes they ask for.
+- **Comments.** People can comment on a shared page, and Claude can read the threads and make the changes they ask for.
+- **Editors (Team/Enterprise).** Viewers can only look by default. Switch someone to **editor** in the share dialog and they can publish new versions from their own Claude Code session.
 
 ### Good Uses
 
@@ -629,13 +630,31 @@ Make a triage board artifact with each open issue as a draggable card across Now
 
 That last one is a neat trick: the page becomes a tiny editor, and the result flows back into your session.
 
+### Live Data and Downloads
+
+Two newer tricks make an artifact feel a lot more like a real tool:
+
+- **Live data through connectors.** A page can call your claude.ai connectors (GitHub, Linear, and so on) every time someone opens it, so it shows today's data instead of a snapshot. Each viewer's calls go through *their own* account, and they're asked for permission first. Local MCP servers from your `.mcp.json` can feed data while Claude builds the page, but the published page can't call them.
+
+```text
+Build a dashboard artifact of our open pull requests that pulls the live list through my GitHub connector when the page loads.
+```
+
+- **File downloads.** A page can't start a download on its own, but Claude can add a proper download button for a file the page makes, like a CSV of a table or a PNG of a chart. This is enabled per account, so Claude checks first.
+
+```text
+Add a button that downloads this table as a CSV file.
+```
+
+If you're going to share a connector page, ask Claude to put a short "connect X to see this" message in each live section. Someone who hasn't connected that tool then sees what to do instead of an empty box.
+
 There are two shortcuts for common formats: `/slides <brief>` makes a presentation you can edit and export, and `/design <brief>` drafts a visual mockup on a canvas you can tweak by hand.
 
 ### What It Isn't
 
-An artifact is **one self-contained page with no backend**. It can't have multiple routes, log users in, or store a database of its own. External requests are locked down too - scripts only from a few public CDNs, no outside images. If you're building something people log into, that's the rest of this module.
+An artifact is **one self-contained page with no backend**. It can't have multiple routes or log users in on its own. Connectors give it live data, but it's still a page, not a server. External requests are locked down too - scripts only from a few public CDNs, no outside images. If you're building something people log into, that's the rest of this module.
 
-Also worth knowing: artifacts need a Pro, Max, Team, or Enterprise plan and a session signed in with `/login` - they don't work when you're running on an API key. And a styled page costs more tokens than the same content as terminal text, so ask for one when seeing beats reading, not by default.
+Also worth knowing: artifacts need a Pro, Max, Ultra, Team, or Enterprise plan on the Anthropic API (not Bedrock, Vertex, or Foundry) and a session signed in with `/login` - they don't work when you're running on an API key. And a styled page costs more tokens than the same content as terminal text, so ask for one when seeing beats reading, not by default.
 
 ---
 

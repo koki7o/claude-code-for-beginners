@@ -643,6 +643,8 @@ These commands and shortcuts save real time and real tokens. Learn them early.
 | `/doctor prompt-audit` | Audit your CLAUDE.md, skills, agents | Flags prompting patterns written for older models |
 | `/recap` | One-line summary of the session | Coming back after a break and forgot where you were |
 | `/workflows` | See running and past workflows | Watch a big multi-agent run (Module 6) |
+| `/goal <condition>` | Keep working until a finish line is met | Fixing every failing test without typing "keep going" (Module 6) |
+| `/tasks` | Everything running in the background, in one list | Check on subagents, shells, loops and the active goal |
 
 ### Essential Keyboard Shortcuts
 
@@ -652,9 +654,10 @@ These commands and shortcuts save real time and real tokens. Learn them early.
 | `Esc + Esc` | Open rewind/checkpoint menu |
 | `Shift+Tab` | Cycle permission modes (Manual → Accept edits → Plan → Auto) |
 | `Ctrl+G` | Open plan in your external editor |
-| `Ctrl+O` | Toggle verbose mode (see Claude's thinking) |
+| `Ctrl+O` | Open the transcript viewer (every tool call in detail) |
 | `Ctrl+B` | Send current task to background - you can keep working |
-| `Alt+T` | Toggle thinking on/off |
+| `Alt+T` (`Option+T` on Mac) | Toggle thinking on/off (newer models always think, so it does nothing there) |
+| `Up` on an empty prompt | Bring back a draft you cleared with `Ctrl+C`, pasted text and images included |
 
 ### The `/clear` Habit
 
@@ -669,6 +672,12 @@ Don't wait for auto-compact at 95%. By then Claude may have lost details that ma
 ```
 
 One thing to remember: CLAUDE.md survives compaction (it's re-read from disk), but anything you only said in conversation gets summarized and can lose detail. If it's important enough to survive compaction, put it in CLAUDE.md.
+
+### Idle Compaction: Claude Code Compacts While You're Away
+
+Long session, then you go make dinner? Claude Code may now compact it for you. If a conversation has grown past about 200K tokens and you've been idle for close to an hour, it summarizes the conversation just before the prompt cache expires. When you come back, your next message sends the summary instead of reprocessing the whole thing at full price. You'll see a line starting with `Compacted while idle`.
+
+It's on by default in the terminal, VS Code, and the desktop app. If you'd rather keep the full conversation, turn it off in `/config` or with `"idleCompaction": false` in settings.json. The same rule as above applies: anything that must survive a summary belongs in CLAUDE.md.
 
 ### Recovering with Checkpoints and Rewind
 

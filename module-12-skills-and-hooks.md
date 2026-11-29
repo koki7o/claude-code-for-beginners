@@ -523,6 +523,8 @@ Once the format clicks, skills become your main way to encode a workflow. The ca
 
 Each follows the same SKILL.md format you already know - the only difference is how they combine frontmatter fields, supporting files, and dynamic context injection. You'll build your own in the exercises below.
 
+> **Study a big one.** Skills follow the open [Agent Skills](https://agentskills.io) standard, so the same SKILL.md can work in other AI tools too. If you want to see what a large, well-run skills library looks like, browse [K-Dense-AI/scientific-agent-skills](https://github.com/K-Dense-AI/scientific-agent-skills). You don't need the science. Look at the structure: one folder per skill, a `SKILL.md` with a clear purpose and workflow, helper scripts next to it, and **a test suite for every skill that ships scripts**, run automatically along with a security scan. That last part is what most people skip. If your skill runs code, test it like code.
+
 ---
 
 ## Lesson 5: Commands
@@ -596,7 +598,7 @@ Hooks are shell commands that run automatically at specific points in Claude Cod
 
 ### The Hook Events
 
-Claude Code has 17 hook events:
+Claude Code has over 30 hook events now, and the list keeps growing (run `/hooks` or check the docs for the full set). These are the ones you'll actually use:
 
 | Event | When It Fires | Can Block? |
 |-------|--------------|------------|
@@ -618,6 +620,8 @@ Claude Code has 17 hook events:
 | `PreCompact` | Before context compaction | No |
 | `SessionEnd` | Session terminates | No |
 
+A few newer ones worth knowing exist: `PostToolBatch` (after a batch of parallel tool calls), `PreSkillShellCommand` (can block the shell commands a skill runs while it loads), `PostCompact`, and `FileChanged`.
+
 ---
 
 ### Exit Codes
@@ -627,6 +631,16 @@ Your hook script talks to Claude Code through exit codes:
 - Exit 0 -- Success. Action proceeds. Stdout is parsed for optional JSON output.
 - Exit 2 -- Block. The action is prevented. Stderr is fed back to Claude as an error.
 - Any other code -- Non-blocking error. Logged but execution continues.
+
+That last rule has a nasty side effect: if your safety hook crashes, or you typo its path, the action just goes ahead. For a hook that *must* stop things, add `"onFailure": "block"` to it. Then a hook that can't start, times out, or crashes blocks the action instead of waving it through:
+
+```json
+{
+  "type": "command",
+  "command": "${CLAUDE_PROJECT_DIR}/.claude/hooks/check-command.sh",
+  "onFailure": "block"
+}
+```
 
 ---
 
@@ -732,9 +746,10 @@ exit 0
 
 ### Hook Types
 
-Shell commands cover most cases, but sometimes you want something smarter. Hooks support three types:
+Shell commands cover most cases, but sometimes you want something smarter. The main hook types:
 
 - `type: "command"` -- runs a shell command. All the examples above use this.
+- `type: "http"` -- POSTs the event as JSON to a URL, and reads the answer from the response. Handy when the check lives in a service.
 - `type: "prompt"` -- sends hook context to an LLM for evaluation. The model returns `{"ok": true/false}`, which works well when the decision needs judgment rather than a simple regex check.
 - `type: "agent"` -- spawns a full subagent that can use tools like Read, Grep, and Glob to investigate before deciding. The heavy option - reach for it when verification means actually reading files or running tests.
 

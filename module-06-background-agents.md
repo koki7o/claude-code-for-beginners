@@ -353,6 +353,17 @@ claude -p "Research best practices for caching strategies and summarize"
 
 ---
 
+### Parallel or In Order? One Question Decides
+
+Before you split a job into parallel tasks, ask one thing about each step: **does it actually read the output of the step before it?**
+
+- "Write the migration, then update the model to match" - yes, the model needs the new columns. That's in order.
+- "Review the auth code, then review the payments code" - no. Neither one reads the other. That's two parallel tasks pretending to be a sequence.
+
+If you can't name the thing that gets passed from one step to the next, the steps don't depend on each other. Run them side by side.
+
+> Want to go further? Advanced Module 29 turns this question into a full way of designing agent work: what runs in parallel, where the checks go, and where you still need to say yes. It's in the [Complete Bundle](https://payhip.com/b/S8nU1).
+
 ### Choosing the Right Model for the Task
 
 You can switch which model Claude Code uses with the `/model` command inside a session (it lists the models available to you), or by passing the `--model` flag when starting a session. Rather than memorize model names - which change as new models ship - think in **tiers**:
@@ -464,6 +475,57 @@ A workflow spawns a lot of agents, so one run can use far more tokens than doing
 - **Test on a slice first** - one directory, not the whole repo
 - **Watch `/workflows`** - it shows each agent's token usage live, and you can stop a run anytime without losing finished work
 - **Use it for genuinely big jobs** - audits, migrations, research. For a one-file fix, a workflow is a forklift for a teacup
+
+---
+
+## Lesson 5c: Keep Going Until It's Done - `/goal`
+
+### The Problem With "Done"
+
+Normally Claude Code stops when *it* thinks the work is finished. Sometimes it's right. Sometimes it stops with two tests still failing and a nice summary on top.
+
+`/goal` fixes that. You give it a finish line, and after every turn a separate, fast model checks whether the finish line was actually reached. If not, Claude keeps going - you don't have to type "keep going" ten times.
+
+```text
+/goal all tests in test/auth pass and the lint step is clean
+```
+
+That's it. Setting a goal starts working right away, with the goal itself as the instruction. You'll see a `/goal active` indicator while it runs.
+
+| Command | What it does |
+|---------|--------------|
+| `/goal <condition>` | Set the finish line and start working (replaces any existing goal) |
+| `/goal` | Show status: the condition, turns so far, tokens spent, and the checker's latest reason |
+| `/goal clear` | Stop it before it's done (`/clear` also removes it) |
+
+### Write a Finish Line It Can Actually Check
+
+Here's the catch most people miss: **the checker doesn't run anything.** It doesn't open files or run your tests. It only reads what Claude has shown in the conversation. So write the goal as something Claude's own output can prove:
+
+- **One measurable end state** - tests pass, the build exits 0, the queue is empty
+- **How to prove it** - "`npm test` exits 0", "`git status` is clean"
+- **What must not change** - "no other test file is modified"
+- **A limit** - add "or stop after 20 turns" so it can't run forever
+
+```text
+/goal npm test exits 0 for the whole suite, no test files are deleted or skipped, or stop after 15 turns
+```
+
+Compare that with `/goal make the app better`. There's nothing to check, so the checker is just guessing.
+
+### When to Use It
+
+- **Good:** fixing every type error, migrating call sites until it compiles, working through a list until it's empty
+- **Bad:** anything where "done" is a matter of taste ("make the landing page nicer")
+
+A few practical notes:
+
+- `/goal` doesn't change your permission mode. In Manual mode you'll still approve each tool call, so pair it with auto mode if you want it to run while you get coffee.
+- The checker's tokens cost extra on top of the main work.
+- If a session ends with a goal still active, resuming the session brings the goal back.
+- It works headless too: `claude -p "/goal CHANGELOG.md has an entry for every PR merged this week"`
+
+> **This is Pattern 8 from Module 5, as a command.** "Verify by:" tells Claude what done looks like for one prompt. `/goal` keeps checking it turn after turn.
 
 ---
 
@@ -675,6 +737,8 @@ Before moving to Module 7, make sure you understand:
 - [ ] How to delegate complex multi-step tasks
 - [ ] How to run tasks in parallel using multiple sessions
 - [ ] When to reach for a dynamic workflow, and how to keep its cost in check
+- [ ] How to set a `/goal` with a finish line Claude can prove
+- [ ] How to tell real dependencies from steps that can run in parallel
 - [ ] How to interpret and act on results
 - [ ] Best practices for agentic prompts
 

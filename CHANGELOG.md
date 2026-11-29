@@ -2,6 +2,21 @@
 
 This free course is actively maintained as Claude Code evolves. Newest first.
 
+## 2026-11 (November)
+- 🎯 **Module 6** - new lesson on **`/goal`**: setting a finish line, what the checker can and can't
+  see, and how to write a condition it can verify. Plus a short "parallel or in order?" test.
+- ✅ **Module 8** - new section: **why "write the check first" matters even more with AI**.
+- 🧹 **Module 10** - **idle compaction**, `/goal` and `/tasks` in the commands table, `Up` to
+  recover a cleared draft, and a corrected `Ctrl+O` (it opens the transcript viewer).
+- 🔌 **Module 11** - **skills from MCP servers** (beta), and how to block a server's skills.
+- 🪝 **Module 12** - hook events list refreshed (30+ now), `http` hooks, **`onFailure: "block"`**,
+  and a look at a large real-world skills library.
+- 🌐 **Module 15** - artifacts can now pull **live data through connectors** and offer **file
+  downloads**; editors on Team/Enterprise.
+- ⌨️ Quick reference - `/goal`, `/code-review`, `/simplify`, `/artifacts`; `/schedule` now makes
+  "cloud scheduled tasks"; loops run up to 30 days.
+- 📦 Advanced Modules → **15** (new Module 29: Loops, Graphs and Gates; Module 30: Mods).
+
 ## 2026-09 (late September)
 - 🧩 **Module 12** - new lesson on **plugins & marketplaces**: installing by `name@marketplace`,
   scopes, adding and pinning marketplaces, context cost, and a pre-install security checklist.
