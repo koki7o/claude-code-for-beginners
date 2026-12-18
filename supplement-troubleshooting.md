@@ -567,6 +567,9 @@ Make sure your CLAUDE.md uses clear, imperative language:
 **Solution 3: Be specific, not vague**
 "Write clean code" doesn't mean anything concrete. "Use named exports, camelCase for functions, PascalCase for classes" does.
 
+**Solution 4: Don't reach for IMPORTANT**
+If Claude keeps missing a line, adding IMPORTANT or capitals usually won't fix it, and on current models it makes Claude apply the rule too widely. Either the file has grown so long that the line gets lost (trim it, aim for under 200 lines), or it's a rule with no exceptions, which belongs in a deny rule or a hook (Module 12). Adding the reason to the line helps too. `/doctor prompt-audit` flags lines like these for you.
+
 ---
 
 ### Problem: Rules not applying to files
@@ -577,11 +580,10 @@ Make sure your CLAUDE.md uses clear, imperative language:
 **Solutions:**
 
 **Solution 1: Check glob patterns**
-Make sure the `globs` field in your rule frontmatter matches the files you're working on:
+Make sure the `paths` field in your rule frontmatter matches the files you're working on:
 ```markdown
 ---
-description: TypeScript rules
-globs: ["src/**/*.ts", "src/**/*.tsx"]
+paths: ["src/**/*.ts", "src/**/*.tsx"]
 ---
 ```
 
@@ -592,11 +594,10 @@ ls .claude/rules/
 ```
 
 **Solution 3: Check frontmatter format**
-The frontmatter must use valid YAML with `---` delimiters:
+The frontmatter must be the very first thing in the file and use valid YAML with `---` delimiters. Older guides used `globs:`, which rules ignore without an error. The field is `paths:`:
 ```markdown
 ---
-description: Your description here
-globs: ["pattern"]
+paths: ["pattern"]
 ---
 ```
 

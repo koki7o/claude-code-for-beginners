@@ -426,6 +426,34 @@ Pair this with `/goal` from Module 6 and you get a loop that runs until your che
 
 > The paid Advanced Module 29 builds on this: checks that run every time on their own, retry caps, and gates that decide what still needs your approval. It's in the [Complete Bundle](https://payhip.com/b/S8nU1).
 
+### Tests That Are Hard to Fool
+
+When an agent writes the code, unit tests have a weak spot: they can all pass while the feature is broken, because the same agent that misread the feature also wrote the tests. Before a big change, ask for tests that check the result the way a user would see it:
+
+| Kind | What it checks | Good for |
+|------|----------------|----------|
+| **End-to-end** | A real flow, from the outside: sign up, log in, pay | Anything a user touches |
+| **Property** | Hundreds of generated inputs against a rule that must always hold ("a sorted list has the same items as the input") | Parsers, calculations, data transforms |
+| **Before/after** | The same inputs through the old code and the new code, results compared | Refactors and migrations, where behavior must not change |
+
+Ask for them **before** any code changes, then read them yourself. A short test file is much faster to review than the whole change at the end:
+
+```text
+We're moving checkout from the old Charges API to Payment Intents. Before you change any code, write the tests that tell us it's done, in tests/acceptance/. Focus on what could look fine and still be wrong, like a customer charged twice or a failed payment marked as paid. Keep the set small, show me which tests fail today and why, then stop so I can read them.
+```
+
+Once you're happy with them, commit them, and make sure Claude can't "fix" them to pass. One deny rule in `.claude/settings.json` blocks Claude's file tools from editing that folder:
+
+```json
+{ "permissions": { "deny": ["Edit(/tests/acceptance/**)"] } }
+```
+
+A shell command could still change those files, so before you merge, check that the folder still matches your commit: `git diff main -- tests/acceptance/` should print nothing.
+
+### Let Claude Run the App: `/verify`
+
+Tests check what you thought of. Running the app catches the rest. After a change, type `/verify`: Claude builds and starts your project, goes through the part that changed, and shows you what happened, instead of trusting tests and type checks. It needs no setup for most projects. When it has to work out how to launch yours, it saves the steps as a skill at `.claude/skills/verify/SKILL.md`, so the next run, and any other agent in the repo, follows the same recipe.
+
 ---
 
 ## Lesson 6: Debugging Common Scenarios
@@ -574,8 +602,7 @@ You can codify your testing standards so Claude Code enforces them for you. Crea
 **Example (.claude/rules/testing.md):**
 ```markdown
 ---
-description: Testing standards for all test files
-globs: ["**/*.test.*", "**/*.spec.*"]
+paths: ["**/*.test.*", "**/*.spec.*"]
 ---
 
 ## Testing Rules
@@ -703,6 +730,8 @@ Before moving to Module 9, make sure you can:
 - [ ] Debug common error scenarios
 - [ ] Improve test coverage
 - [ ] Use mocking for external dependencies
+- [ ] Write acceptance tests before the change, and protect them with a deny rule
+- [ ] Run `/verify` to see a change working in the real app
 
 ---
 

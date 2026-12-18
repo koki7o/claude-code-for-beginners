@@ -529,6 +529,30 @@ A few practical notes:
 
 ---
 
+## Lesson 5d: Hand Off a Big Task - Cloud Sessions
+
+### Close the Laptop, Keep the Work Going
+
+Everything so far runs on your machine. Close the lid and it stops. For a task that takes hours, start it in the cloud instead:
+
+```bash
+claude --cloud "Move the settings page to the new form library. Done when npm test passes, including tests/e2e/settings. Open a PR with how you tested it, and leave the merge to me."
+```
+
+Claude gets its own machine with a fresh copy of your repo and keeps working with your laptop closed. Follow along at claude.ai/code or in the Claude mobile app, then review the diff and create the PR from there.
+
+Three things to know before your first one:
+
+- **Push first.** With the Claude GitHub App on your repo, the session clones your branch from GitHub, so commits you haven't pushed aren't there.
+- **Your `.env` and SSH keys aren't there either** (as long as you never committed the `.env`). That's a good thing. If the task needs an API key, add it to the cloud environment as a network secret, so Claude can use it without ever seeing it.
+- **The prompt is now the whole job.** You won't be around to say "keep going" or "not like that", so what "done" means, what's out of scope and "leave the merge to me" all go in the prompt. Everything from Lesson 5c applies, plus one more line: if something blocks you, push what you have and say what's blocking you.
+
+You need a paid plan (Pro or higher), and it doesn't work with an API key. Each `--cloud` command starts its own session, so you can run a few side by side. If your account has Projects (beta), one conversation can do that for you: you describe the work once, and Claude splits it into threads, starts a cloud session for each and keeps track of what comes back.
+
+> The paid Advanced Module 23 covers the cloud environment (which hosts Claude can reach, setup scripts, secrets) and which of your settings and hooks come along and which don't. It's in the [Complete Bundle](https://payhip.com/b/S8nU1).
+
+---
+
 ## Lesson 6: Working with Results
 
 ### Understanding the Output
@@ -738,6 +762,7 @@ Before moving to Module 7, make sure you understand:
 - [ ] How to run tasks in parallel using multiple sessions
 - [ ] When to reach for a dynamic workflow, and how to keep its cost in check
 - [ ] How to set a `/goal` with a finish line Claude can prove
+- [ ] How to hand a long task to a cloud session with `claude --cloud`
 - [ ] How to tell real dependencies from steps that can run in parallel
 - [ ] How to interpret and act on results
 - [ ] Best practices for agentic prompts

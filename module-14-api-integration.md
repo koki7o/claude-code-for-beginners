@@ -610,11 +610,11 @@ Before moving to Module 15, make sure you can:
 
 Building multiple API integrations? Create a rules file to keep them consistent:
 
+Save it as `.claude/rules/api-integration.md`. The frontmatter has to be the very first thing in the file:
+
 ```markdown
-<!-- .claude/rules/api-integration.md -->
 ---
-description: API integration standards
-globs: ["src/services/**/*.ts", "src/api/**/*.ts"]
+paths: ["src/services/**/*.ts", "src/api/**/*.ts"]
 ---
 
 - All API clients use axios with interceptors

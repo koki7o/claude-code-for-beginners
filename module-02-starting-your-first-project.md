@@ -160,9 +160,9 @@ Once it's working, hand Claude Code some context about how you like to work:
 
 ```
 Create a CLAUDE.md file for this project with:
-- The language and framework we're using
-- Our coding conventions
 - How to run and test the project
+- Any convention you couldn't guess from the code, with the reason
+Keep it short. Leave out anything you can see by reading the code.
 ```
 
 This file lives in your project root and keeps Claude Code consistent across sessions. Optional this early, but it earns its keep as the project grows. We go deep on it in Module 12.

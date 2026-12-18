@@ -200,7 +200,7 @@ Create a CLAUDE.md for this Task Management API that includes:
 - Don't commit .env files
 ```
 
-This file loads automatically every time you start Claude Code in this project. Instead of re-explaining your conventions in every prompt, you write them once and they stick. As the project grows, keep CLAUDE.md updated with what you've learned.
+This file loads automatically every time you start Claude Code in this project. Instead of re-explaining your conventions in every prompt, you write them once and they stick. As the project grows, keep CLAUDE.md updated with what you've learned. Once the code exists, trim the Architecture section: Claude can read the code itself, and a description of it goes stale. Keep the commands and the rules.
 
 ---
 

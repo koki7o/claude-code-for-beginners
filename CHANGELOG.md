@@ -2,6 +2,23 @@
 
 This free course is actively maintained as Claude Code evolves. Newest first.
 
+## 2026-12 (December)
+- 📝 **Module 12** - CLAUDE.md lesson rewritten for current models: keep only what Claude can't
+  see from the code, give every rule a reason, drop IMPORTANT and capitals, and move unbreakable
+  rules into deny rules, hooks or CI. `/doctor prompt-audit` to clean up an old file.
+- 🛡️ **Module 12** - settings precedence corrected (lists merge across files), **deny rules for
+  what you can't undo**, cleaning out old allow rules, and a tested **`Stop` hook** that keeps
+  Claude working while tests fail.
+- ✅ **Module 8** - **tests that are hard to fool** (end-to-end, property, before/after),
+  protecting acceptance tests with a deny rule, and **`/verify`**.
+- 🔍 **Module 10** - **`/code-review`** in fresh context, a short **`REVIEW.md`**, and **`/ship`** /
+  `/steward`.
+- ☁️ **Module 6** - new lesson on **cloud sessions** with `claude --cloud`.
+- 🐛 Fixed across the course: rule files use **`paths:`**. The old `globs:` was ignored without an
+  error.
+- ⌨️ Quick reference - `/verify`, `/ship`, `/steward`, `/permissions`, `/sandbox`,
+  `/auto-mode-setup`, `claude --cloud`.
+
 ## 2026-11 (November)
 - 🎯 **Module 6** - new lesson on **`/goal`**: setting a finish line, what the checker can and can't
   see, and how to write a condition it can verify. Plus a short "parallel or in order?" test.

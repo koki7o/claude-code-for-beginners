@@ -17,6 +17,11 @@ cd /path/to/project
 claude
 ```
 
+### Start a long task in the cloud (keeps running with your laptop closed)
+```bash
+claude --cloud "Fix the flaky checkout test. Done when npm test passes 5 runs in a row."
+```
+
 ### Exit Claude Code
 ```text
 /exit
@@ -66,6 +71,12 @@ Or press `Ctrl+C`
 | `/code-review` | Review your current diff for bugs (`--fix` applies the fixes) |
 | `/simplify` | Clean up changed code: reuse, simplification, efficiency |
 | `/artifacts` | List your published artifact pages |
+| `/verify` | Build and run your app to see a change working, not just tests passing |
+| `/ship` | Commit, push, open a PR, review it, then fix failing checks and comments (never merges) |
+| `/steward` | Watch an open PR and fix what comes back, without the review first |
+| `/permissions` | View and edit allow, ask and deny rules, and see what auto mode blocked recently |
+| `/sandbox` | Run shell commands in a sandbox that limits which files and hosts they can reach |
+| `/auto-mode-setup` | Draft rules that tell auto mode which repos and hosts you trust |
 
 ---
 
@@ -388,8 +399,7 @@ Create a CLAUDE.md for this project with:
 ### Rule File Format
 ```markdown
 ---
-description: What this rule enforces
-globs: ["src/**/*.ts"]
+paths: ["src/**/*.ts"]
 ---
 
 Your rules here as bullet points

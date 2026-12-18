@@ -393,9 +393,8 @@ For when you want Claude Code to remember your preferences across the whole proj
 ```text
 Create a CLAUDE.md for this project that encodes:
 - How to build, test, and lint
-- Code style preferences
-- Architecture patterns to follow
-- Things to avoid
+- Code style preferences that differ from the defaults
+- Anything you can't see from the code, with the reason
 ```
 
 **Example:**
@@ -405,12 +404,12 @@ Create a CLAUDE.md that says:
 - All API responses use { data: T } or { error: { status, message } }
 - Tests go next to source files, named *.test.ts
 - Use Zod for input validation, not manual checks
-- Never use console.log -- use the logger utility
+- Use the logger utility instead of console.log, because it adds the request ID
 - Run tests with: npm test
 - Run linter with: npm run lint
 ```
 
-**Why this works:** CLAUDE.md loads automatically every session when it sits in your project root. Write your preferences once and Claude Code just follows them - no more repeating yourself. As projects grow, this is one of the highest-leverage moves you've got.
+**Why this works:** CLAUDE.md loads automatically every session when it sits in your project root. Write your preferences once and Claude Code just follows them - no more repeating yourself. Plain sentences with a reason work better than NEVER in capitals (Module 12 explains why). As projects grow, this is one of the highest-leverage moves you've got.
 
 ---
 

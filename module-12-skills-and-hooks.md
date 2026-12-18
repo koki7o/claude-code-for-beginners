@@ -68,20 +68,23 @@ More specific files win over broader ones. Your project `CLAUDE.md` overrides yo
 
 ### What Goes in a Good CLAUDE.md
 
-Keep it under 200 lines. Seriously. Claude loads this into context every session, so a bloated file wastes tokens and drowns the important stuff. Past 200 lines, how well Claude follows your instructions measurably drops.
+Keep it under 200 lines. Claude loads this file into every session, so every line costs context, and the longer the file gets, the easier each rule is to miss.
 
-**What to include vs. what to leave out:**
+For every line, ask one question: **can Claude see this from the code?** If it can, leave it out. Claude reads your code anyway, and a description of it goes stale the first time you refactor.
 
-| Include | Exclude |
-|---------|---------|
-| Build/test/lint commands Claude can't guess | What Claude can infer from reading your code |
-| Style rules that differ from defaults | Standard language conventions |
-| Test instructions and runners | Detailed API docs (link with @imports instead) |
-| Repo etiquette (branch naming, PR format) | Frequently changing info |
-| Architecture decisions and key files | File-by-file codebase descriptions |
-| Environment quirks and gotchas | Tutorials or long explanations |
+| Keep | Leave out |
+|------|-----------|
+| The exact commands to build, test and lint, and any setup they need | Your folder structure and "where things live" |
+| Rules the code doesn't make obvious, with the reason | Your stack and framework (Claude can read `package.json`) |
+| Things that aren't in the code at all: a service in another repo that still reads a table, a script nobody may run | "Think hard" or "be thorough" (that's the effort level now) |
+| Repo etiquette: branch names, commit and PR format | Step-by-step procedures (a release fits better in a skill) |
+| Environment quirks and gotchas | Anything a linter, a test or a hook can check every time |
 
-Use emphasis ("IMPORTANT:", "NEVER", "ALWAYS") for critical rules - Claude pays more attention to them.
+**Write rules as plain sentences, and say why.** Models from a year ago needed IMPORTANT, NEVER and ALWAYS in capitals before they paid attention. Current models follow a plain sentence, and the capitals now backfire: Claude starts applying the rule in places you never meant it to. The reason does more than the capitals ever did. "Use the `apiFetch` helper in API routes, because it refreshes expired tokens" tells Claude where the helper matters, and also where it doesn't.
+
+**If a rule can never be broken, CLAUDE.md alone won't hold it.** Everything in CLAUDE.md is still the model's judgment. A rule that has to hold every time needs something that doesn't depend on judgment: a deny rule (Lesson 3), a hook (Lesson 6) or a check in CI. Keep one plain sentence in CLAUDE.md as well, so Claude knows the rule exists and why.
+
+> **Already have a CLAUDE.md full of capitals?** Run `/doctor prompt-audit`. It reads your CLAUDE.md files, rules and skills, flags instructions written for older models, files that don't exist anymore and rules that contradict each other, and proposes the edits. Nothing changes until you say yes. It's worth running again every time you move to a newer model. And `/context` shows how much space your instruction files take up.
 
 **Key fact:** CLAUDE.md survives compaction. After `/compact`, Claude re-reads CLAUDE.md from disk. Anything you only said in conversation is summarized and may lose detail. If something matters across sessions, put it in CLAUDE.md.
 
@@ -90,35 +93,25 @@ Use emphasis ("IMPORTANT:", "NEVER", "ALWAYS") for critical rules - Claude pays 
 A solid CLAUDE.md looks something like:
 
 ```markdown
-# Project: My App
+# My App
 
-## Architecture
-- Next.js frontend in /src/app
-- Express API in /src/api
-- PostgreSQL database, Prisma ORM
-
-## Common Commands
+## Commands
 - Build: `npm run build`
-- Test: `npm test`
+- Test: `npm test` (needs Docker running for the Postgres container)
+- One test file: `npx vitest run path/to/file.test.ts`
 - Lint: `npm run lint`
-- Dev server: `npm run dev`
 
-## Coding Standards
-- TypeScript strict mode, no `any` types
-- Use named exports, not default exports
-- Error handling: always use custom AppError class
-- Tests: colocate test files next to source (*.test.ts)
+## Rules
+- Use the `apiFetch` helper in API routes, because it refreshes expired tokens. Plain `fetch` is fine in scripts.
+- Money is stored as integer cents. Floats in `src/billing/` have caused rounding bugs before.
+- The finance export in another repo still reads the `legacy_orders` table, so don't drop or rename its columns.
 
-## Commit Format
-- feat: new feature
-- fix: bug fix
-- refactor: code change that neither fixes a bug nor adds a feature
-
-## Key Files
-- /src/api/middleware/auth.ts - Authentication middleware
-- /src/lib/db.ts - Database connection and helpers
-- /prisma/schema.prisma - Database schema
+## Git
+- Branches: `feat/...` or `fix/...`
+- Conventional commits: `feat:`, `fix:`, `refactor:`
 ```
+
+Notice what's missing: no architecture section and no list of key files. Claude finds those in seconds. Every line that's left is something it couldn't find, or would get wrong without being told.
 
 Don't cram everything into one file. Use `@imports` to pull in detailed references:
 
@@ -137,28 +130,27 @@ Both relative and absolute paths work. Relative paths resolve from the file cont
 
 ### Production CLAUDE.md Examples
 
-What does a mature CLAUDE.md look like on real projects? A few condensed examples across stacks:
+What does a mature CLAUDE.md look like on real projects? Condensed examples across stacks. Each line is a command, or a rule with its reason:
 
 **SaaS Next.js (Supabase + Stripe + RLS):**
-- Architecture split: server components use `createServerClient()`, client components use `createBrowserClient()` -- never mix them
-- All database queries go through RLS policies; direct table access is forbidden outside migrations
-- Stripe webhook handlers live in `src/app/api/webhooks/stripe/` and must be idempotent
-- Test commands: `npm test`, `npm run test:e2e`, `npx supabase db reset` for clean DB state
+- Server components use `createServerClient()`, client components use `createBrowserClient()`. Mixing them leaks the service key to the browser.
+- Every table has row-level security. Query through the policies, not around them, outside migrations.
+- Stripe webhook handlers must be idempotent, because Stripe retries failed deliveries.
+- Test commands: `npm test`, `npm run test:e2e`, `npx supabase db reset` for a clean DB
 
 **Go Microservice (gRPC + PostgreSQL):**
-- Clean architecture layers: `internal/domain/`, `internal/service/`, `internal/repository/`, `internal/transport/`
-- All errors wrap with `fmt.Errorf("operation: %w", err)` -- never discard error context
-- Proto files in `proto/`, generate with `make proto`; never hand-edit generated `.pb.go` files
+- Wrap errors with `fmt.Errorf("operation: %w", err)`, because the on-call dashboard groups errors by that prefix.
+- Generate proto code with `make proto`. Never hand-edit `.pb.go` files: the next `make proto` overwrites them.
 - Build: `make build`, Test: `make test`, Lint: `golangci-lint run ./...`
 
 **Django API (DRF + Celery):**
-- Serializers in `serializers.py`, views in `views.py`, business logic in `services.py` -- views must stay thin
-- Background jobs use Celery tasks in `tasks.py`; never call external APIs synchronously in request handlers
-- Management commands for data operations: `python manage.py <command>`, test with `pytest --reuse-db`
+- Business logic goes in `services.py`, so the same code runs from views and Celery tasks.
+- No external API calls inside request handlers. Put them in a Celery task, because a slow partner API has taken the site down before.
+- Data operations are management commands: `python manage.py <command>`. Test with `pytest --reuse-db`.
 
 **Rust API (Axum + SQLx):**
-- Handler functions in `src/handlers/`, extractors in `src/extractors/`, SQLx queries use compile-time checked `sqlx::query!` macro
-- All database migrations in `migrations/` managed by `sqlx migrate run`
+- SQL goes through the `sqlx::query!` macro, so queries are checked at compile time.
+- Migrations: `sqlx migrate run`. CI runs `cargo sqlx prepare --check`, so commit the `.sqlx/` folder.
 - Build: `cargo build`, Test: `cargo test`, Lint: `cargo clippy -- -D warnings`
 
 ---
@@ -208,8 +200,7 @@ This is where rules get interesting. Scope them to specific files with YAML fron
 
 ```markdown
 ---
-description: API development standards
-globs: ["src/api/**/*.ts"]
+paths: ["src/api/**/*.ts"]
 ---
 
 # API Development Rules
@@ -219,7 +210,7 @@ globs: ["src/api/**/*.ts"]
 - Include OpenAPI documentation comments
 ```
 
-Rules with no `globs` field load unconditionally. Rules with globs only activate when Claude is working on matching files.
+Rules with no `paths` field load at the start of every session. Rules with `paths` only load when Claude works with matching files. `paths` is the only frontmatter field a rule reads, so a `description:` line there does nothing.
 
 Supported glob patterns:
 
@@ -263,7 +254,7 @@ For polyglot projects - multiple languages in one repo - organizing rules by lan
     └── concurrency.md
 ```
 
-The `common/` directory holds rules that apply regardless of language - commit message format, testing philosophy, security requirements. Language-specific directories hold rules scoped to their file types with `globs` frontmatter (e.g. `globs: ["**/*.ts", "**/*.tsx"]` for the TypeScript rules). Language rules can reference common ones with `@imports`, so your Go error-handling rules can point at `@../common/coding-style.md` for the shared conventions they build on. The structure mirrors how your codebase is actually organized, and it makes it obvious where a new rule belongs.
+The `common/` directory holds rules that apply regardless of language - commit message format, testing philosophy, security requirements. Language-specific directories hold rules scoped to their file types with `paths` frontmatter (e.g. `paths: ["**/*.ts", "**/*.tsx"]` for the TypeScript rules). Language rules can reference common ones with `@imports`, so your Go error-handling rules can point at `@../common/coding-style.md` for the shared conventions they build on. The structure mirrors how your codebase is actually organized, and it makes it obvious where a new rule belongs.
 
 ---
 
@@ -275,13 +266,13 @@ If you've ever wondered "why isn't my setting working?" - it's almost always pre
 
 | Priority | Location | Scope |
 |----------|----------|-------|
-| 1 (highest) | CLI flags (`--model`, `--allowedTools`) | Current session |
-| 2 | `.claude/settings.local.json` | Project, personal (gitignored) |
-| 3 | `.claude/settings.json` | Project, shared via VCS |
-| 4 | `~/.claude/settings.local.json` | User, local machine |
-| 5 (lowest) | `~/.claude/settings.json` | User, global |
+| 1 (highest) | Managed settings, deployed by your organization | Everyone it reaches. Nothing below can override it |
+| 2 | `--settings` on the command line | This session only |
+| 3 | `.claude/settings.local.json` | You, in this project (gitignored) |
+| 4 | `.claude/settings.json` | Everyone in this project (committed) |
+| 5 (lowest) | `~/.claude/settings.json` | You, in every project |
 
-Plus: `managed-settings.json` deployed by admins has the absolute highest priority and can't be overridden by anything.
+One thing that surprises people: **lists merge instead of replacing each other.** If the team file has three `deny` rules and your local file has two `allow` rules, you get all five. Your personal file can add rules, but it can't quietly drop the team's deny rules.
 
 ---
 
@@ -312,6 +303,32 @@ A few rules to keep straight:
 - `WebFetch(domain:example.com)` -- restrict web fetches by domain
 
 Shared team rules go in `.claude/settings.json`. Your personal overrides go in `.claude/settings.local.json`.
+
+### Deny Rules Are for What You Can't Undo
+
+Auto mode now approves most commands for you, so deny rules have one job left: the things you can't take back if Claude gets them wrong once. Wrong code? You revert it. Uncommitted work thrown away, a package published, or a secret read into the transcript? You can't. Those get a rule:
+
+```json
+{
+  "permissions": {
+    "deny": [
+      "Read(.env)",
+      "Read(.env.*)",
+      "Bash(git reset --hard *)",
+      "Bash(git clean *)",
+      "Bash(git stash drop *)",
+      "Bash(npm publish *)"
+    ]
+  }
+}
+```
+
+Claude Code checks deny rules before auto mode's classifier ever sees the command, so they hold in every mode. Two limits to know:
+
+- **A Bash rule matches the command's text, not what it does.** `Bash(git clean *)` blocks `git clean -fd`, but a script that runs `git clean` inside it doesn't match. The sandbox (Advanced Module 22) is what limits what a running command can actually reach.
+- **Your old "Yes, and don't ask again" clicks are allow rules.** Claude Code saved one each time. A specific one like `Bash(git push *)` also matches `git push --force`, and a matching allow rule lets the command run without auto mode reviewing it. Run `/permissions` now and then, and delete the ones you don't need anymore.
+
+Put deny rules in `.claude/settings.json` at the root of the repo, so the whole team gets them, and start Claude Code from that root folder. Rules for files in your home folder, like `Read(~/.ssh/**)` and `Read(~/.aws/**)`, go in `~/.claude/settings.json`, so they apply in every project.
 
 ---
 
@@ -742,6 +759,45 @@ fi
 exit 0
 ```
 
+Don't let Claude finish while tests fail. A `Stop` hook runs every time Claude is about to end its turn. Exit 2, and Claude keeps working with your stderr as the reason:
+
+```json
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/tests-before-stop.sh"
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
+The script:
+```bash
+#!/bin/bash
+cd "$CLAUDE_PROJECT_DIR" || exit 2
+
+if npm test >&2; then
+  exit 0          # tests pass: Claude may stop
+fi
+
+echo "npm test is failing"   # keep this line, see below
+exit 2            # tests fail: Claude goes back to work
+```
+
+Two traps this script avoids:
+
+- **Test runners exit with 1 when a test fails, and exit 1 means "the hook broke."** Claude Code shows an error and lets Claude stop anyway. That's why the script turns a failure into an explicit `exit 2`, and why the test output goes to stderr (`>&2`), where Claude reads it.
+- **Keep something on stdout.** If a `Stop` hook exits 2 with empty stdout and the word "No such file" anywhere in stderr, which test output can easily contain, Claude Code assumes the script itself is missing and lets Claude stop.
+
+Hooks time out after 10 minutes by default. If your suite is slower, add a `"timeout"` in seconds, or keep the slow tests for CI. For long unattended runs you also want a retry cap, so a test that can never pass doesn't keep a session busy for hours. Advanced Module 29 has a version that gives up after three tries.
+
 ---
 
 ### Hook Types
@@ -1038,14 +1094,14 @@ When it's ready, put it in a repo with a `.claude-plugin/marketplace.json`, and 
 **Task:** Create a CLAUDE.md for a project you're working on (or a sample project)
 
 ```text
-1. Create CLAUDE.md in your project root
-2. Add: project description, architecture overview
-3. Add: common commands (build, test, lint)
-4. Add: coding standards and conventions
-5. Add: key file paths
-6. Keep it under 150 lines
+1. Create CLAUDE.md in your project root (or run /init and start cutting)
+2. Add: the exact commands to build, test and lint
+3. Add: 3-5 rules Claude can't see from the code, each with its reason
+4. Leave out: folder tours, your stack, anything a linter checks
+5. Find every NEVER/ALWAYS/MUST and rewrite it as a plain sentence with a reason
+6. For each rule that must never be broken, note whether it should become a deny rule, a hook or a CI check
 7. Create CLAUDE.local.md with your personal preferences
-8. Test it: start a new Claude Code session and ask about project conventions
+8. Run /doctor prompt-audit and read what it flags
 ```
 
 ---
@@ -1101,14 +1157,18 @@ When it's ready, put it in a repo with a `.claude-plugin/marketplace.json`, and 
 ## Module 12 Checklist
 
 - [ ] Created a CLAUDE.md file with project conventions
+- [ ] Know what to leave out of CLAUDE.md, and why rules need a reason instead of capitals
+- [ ] Know when a rule needs a deny rule, a hook or CI instead of a line in CLAUDE.md
 - [ ] Understand the memory hierarchy (project, personal, user, managed)
 - [ ] Know how to create path-scoped rules in `.claude/rules/`
 - [ ] Understand the 5-tier settings hierarchy
 - [ ] Can configure basic permission rules (allow/deny)
+- [ ] Know that Bash rules match the command's text, and cleaned out old allow rules with `/permissions`
 - [ ] Created a custom skill with SKILL.md and frontmatter
 - [ ] Know the difference between skills and commands
 - [ ] Understand hook events and exit codes
 - [ ] Can configure a basic hook in settings.json
+- [ ] Know why a `Stop` hook has to turn a test failure into exit 2
 - [ ] Know what custom agents are and where they live
 - [ ] Know the permission modes, and that auto mode is now the starting default
 - [ ] Can install a plugin by `name@marketplace` and choose the right scope
@@ -1121,7 +1181,7 @@ When it's ready, put it in a repo with a `.claude-plugin/marketplace.json`, and 
 
 A few hard-won lessons that'll save you time:
 
-CLAUDE.md is the foundation of everything. Keep it under 150 lines - every line rides into context every session, so bloat costs real tokens. Use `@imports` for detailed references instead of cramming everything inline. Update it as your project evolves, and use CLAUDE.local.md for personal preferences your team doesn't need to see.
+CLAUDE.md is the foundation of everything. Keep it under 200 lines, and only put in what Claude can't see from the code - every line rides into context every session. Write rules as plain sentences with a reason, and move the ones that can never be broken into deny rules or hooks. Use `@imports` for detailed references instead of cramming everything inline. Update it as your project evolves, and use CLAUDE.local.md for personal preferences your team doesn't need to see.
 
 Skills work best with clear, specific descriptions so Claude knows when to reach for them. Use `disable-model-invocation: true` for anything with side effects - deploy, ship, anything destructive. You do not want Claude deciding on its own that it's time to deploy. Keep SKILL.md under 500 lines and push detail into supporting files.
 

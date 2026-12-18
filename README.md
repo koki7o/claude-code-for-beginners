@@ -55,7 +55,7 @@ I learned all of it the slow way. This is the course I wish someone had handed m
 | **Where to start** | Docs, random videos, X threads | Module 1, 20 minutes, you're running |
 | **What order** | Whatever you stumble on | 15 modules, each one building on the last |
 | **Practice** | Hope you remember it | Hands-on challenges at four levels in every module, with worked solutions |
-| **Staying current** | Tutorials that broke two releases ago | Updated when Claude Code changes - last update November 2026 |
+| **Staying current** | Tutorials that broke two releases ago | Updated when Claude Code changes - last update December 2026 |
 | **Cost** | Your evenings and your tokens | Free, no signup, plain Markdown right here on GitHub |
 
 You don't need to be early to the whole AI wave. You just can't afford to be late to this one. **[Start Module 1 now →](module-01-welcome-to-claude-code.md)**
@@ -63,6 +63,14 @@ You don't need to be early to the whole AI wave. You just can't afford to be lat
 > ⭐ **If this course saves you time, star the repo.** It's the only thing I ask for. Stars are how other people find a free, up-to-date course instead of a paid one, and they're my signal that it's worth spending my evenings keeping it current every time Claude Code changes.
 
 ## What's new
+
+**December 2026**
+
+- **CLAUDE.md, rewritten for current models** (Module 12) - what to leave out, why IMPORTANT and capitals now backfire, and which rules need a deny rule or a hook instead.
+- **Deny rules for what you can't undo** and **a `Stop` hook that won't let Claude finish with failing tests** (Module 12), with the two traps that make most of them fail.
+- **Tests that are hard to fool** and **`/verify`** (Module 8), **`/code-review` with a `REVIEW.md`** and **`/ship`** (Module 10).
+- **Cloud sessions** (Module 6) - hand off a long task with `claude --cloud` and close the laptop.
+- Fixed: rule files use `paths:` (the old `globs:` was silently ignored).
 
 **November 2026**
 
@@ -295,6 +303,6 @@ If the course helped you, give it a ⭐ - it's how other people find it.
 
 [![Buy Me A Coffee](https://img.buymeacoffee.com/button-api/?text=Buy%20me%20a%20coffee&emoji=☕&slug=koki7o&button_colour=FFDD00&font_colour=000000&font_family=Cookie&outline_colour=000000&coffee_colour=ffffff)](https://buymeacoffee.com/koki7o)
 
-<sub>Last updated: November 2026</sub>
+<sub>Last updated: December 2026</sub>
 
 </div>

@@ -128,6 +128,32 @@ Help me:
 
 ---
 
+### Let a Fresh Session Review It: `/code-review`
+
+The session that wrote the code is the worst reviewer for it, because it already believes the code is right. `/code-review` reviews in fresh context and looks for real bugs (cleanups are `/simplify`'s job):
+
+```text
+/code-review          # your branch against the default branch
+/code-review --fix    # and apply the fixes it finds
+/code-review 123      # a pull request
+```
+
+Tell it what matters in your project with a short `REVIEW.md` in the repo. Write only what a new reviewer wouldn't know:
+
+```markdown
+# Review instructions
+The worst bug here is one customer seeing another customer's data. Anything near that is serious.
+- Back every claim with a file and a line.
+- Skip lockfiles and generated code.
+- Style and naming are nits. Report five at most.
+```
+
+That last line matters more than it looks. You'd ignore a nit. Claude fixes it, which means another commit, another review, another nit. `/code-review` reads `REVIEW.md` from your default branch, so commit it there first.
+
+**Ready to open the PR?** `/ship` commits and pushes your work, opens the pull request, reviews it, then keeps watching it in your session: when a check fails or someone leaves a comment, Claude pushes a fix. It never merges, that stays with you. Run `git status` first, because it commits whatever is pending. If the PR is already open, `/steward` does only the watching part.
+
+---
+
 ## Lesson 3: Documentation
 
 ### Code Comments
@@ -397,8 +423,7 @@ Instead of leaning on memory or hoping everyone follows the same conventions, en
 **Example rule file (.claude/rules/error-handling.md):**
 ```markdown
 ---
-description: Error handling standards for all application code
-globs: ["src/**/*.ts", "src/**/*.js"]
+paths: ["src/**/*.ts", "src/**/*.js"]
 ---
 
 ## Error Handling Rules
@@ -645,6 +670,10 @@ These commands and shortcuts save real time and real tokens. Learn them early.
 | `/workflows` | See running and past workflows | Watch a big multi-agent run (Module 6) |
 | `/goal <condition>` | Keep working until a finish line is met | Fixing every failing test without typing "keep going" (Module 6) |
 | `/tasks` | Everything running in the background, in one list | Check on subagents, shells, loops and the active goal |
+| `/code-review` | Review your changes for bugs in fresh context | Before every commit you care about |
+| `/verify` | Build and run the app to see the change working | After a change tests can't fully cover (Module 8) |
+| `/ship` | Commit, push, open a PR, review it, fix what comes back | When a change is ready for a pull request |
+| `/permissions` | See and edit your allow, ask and deny rules | Cleaning out old "don't ask again" rules (Module 12) |
 
 ### Essential Keyboard Shortcuts
 
@@ -772,6 +801,7 @@ Before completing this course, make sure you can:
 
 - [ ] Use TodoWrite for task management
 - [ ] Review code before committing
+- [ ] Run `/code-review` in fresh context, with a short `REVIEW.md`
 - [ ] Write clear documentation
 - [ ] Implement proper error handling
 - [ ] Add strategic logging

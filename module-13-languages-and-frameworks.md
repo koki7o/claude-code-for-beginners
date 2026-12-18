@@ -428,8 +428,7 @@ Each rule file is a short Markdown document that states conventions directly. A 
 
 ```markdown
 ---
-description: Python coding standards
-globs: ["**/*.py"]
+paths: ["**/*.py"]
 ---
 - Always use type hints for function parameters and return types
 - Use pytest for all tests, never unittest
@@ -438,7 +437,7 @@ globs: ["**/*.py"]
 - Django views: use ViewSets, never function-based views
 ```
 
-The `globs` field in the YAML header tells Claude Code when to load the rule. A pattern like `**/*.py` means it only activates on Python files. The `common/` rules use a broader glob (or no restriction) so they apply everywhere.
+The `paths` field in the YAML header tells Claude Code when to load the rule. A pattern like `**/*.py` means it only activates on Python files. The `common/` rules use a broader glob (or no restriction) so they apply everywhere.
 
 Language-specific rules only load when Claude Code is on matching files. That keeps context focused - Go conventions don't clutter the prompt while you're editing TypeScript, and the other way around.
 
